@@ -1,0 +1,80 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+- Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+  MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+  link to its source page.
+- Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+  Copyright The Formal Conjectures Authors.
+- Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+  other sources remain the property of their authors; this repository quotes them with a
+  link to the source.
+- Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+  not covered by these licences.
+
+Earlier contributions
+---------------------
+Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+opening an issue.
+
+
+Additional notices for this integration
+---------------------------------------
+Copyright 2026 The Formal Conjectures Authors.
+Copyright (c) 2026 The pontryagin contributors. All rights reserved.
+Copyright (c) 2026 Kai Lam. All rights reserved.
+
+Upstream bridge credit for the excerpts below
+Maintained by Umberto Perna; AI-assisted development. No authorship of the
+existing upstream proofs, first-proof claim, or priority claim is made.
+
+HSBridge/Newman.lean
+  Adapted by this project from longvvy, Left to Solve PR #225517.
+  https://github.com/longvvy/open-math-agents/blob/f316b84d8c946a0846577ff96030be7c7b6e4792/proofs/Hilbert5.hilbert_smith_conjecture.R1.H2.lean
+  Source blob: c54c83b9d6c65f8ff6277d44b1b5b53fde22b377
+  Changes: selected local/global Newman arguments, module/import port and
+  integration with the chart-small torsion reduction. Original credit retained.
+  Mathematical sources: Newman (1931), DOI 10.1093/qmath/os-2.1.1-a;
+  Dress (1969), DOI 10.1016/0040-9383(69)90010-X.
+
+HSBridge/AnalyticNSS.lean
+  Adapted by this project from BAIPIAOKER, Left to Solve PR #190001.
+  https://github.com/BAIPIAOKER/open-math-agents/blob/2c556f2e7969ceb3fae0396a6d1845de59d93aa2/proofs/Hilbert5.hilbert_smith_conjecture.variants.riemannian.R1.H3.lean
+  Source blob: e81c1c2d998302cc63be5335f67209e96daa5342
+  BAIPIAOKER's development in turn adapts A. Dabrowski's HS_proof at
+  b75523f0036bc857f31620ee18af970151036311; original Apache-2.0 source and
+  license notice preserved in the Lean module.
+  Changes: module/import port, adapted interface and analytic NSS assembly.
+
+Third-party notices from A. Dabrowski’s HS_proof at b75523f0036bc857f31620ee18af970151036311
+
+The repository's original material is offered under Apache-2.0; the root
+`LICENSE` contains its terms. Existing third-party material retains its own
+copyright, licence and attribution. Citing a mathematical work does not change
+the licence of that work.
+
+## Brouwer fixed-point formalization
+
+The five Lean files under `HSFormal/Brouwer/` are adapted from
+[harfe/fixed-point-theorems-lean4](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940d)
+at commit `770940d`. Copyright (c) 2026 harfe. They retain the MIT licence,
+whose complete permission and disclaimer notice is in
+[`HSFormal/Brouwer/LICENSE`](https://github.com/adbrw/HS_proof/blob/b75523f0036bc857f31620ee18af970151036311/HSFormal/Brouwer/LICENSE), and their existing
+file headers describe the port. The root Apache licence does not remove that
+MIT notice or replace the upstream terms.
+
+
+Copyright (c) 2026 harfe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

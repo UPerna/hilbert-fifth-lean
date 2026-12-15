@@ -1,0 +1,129 @@
+version: "v0.4"
+project:
+  name: "Hilbert’s fifth problem for locally Euclidean topological groups"
+  description: >-
+    Every Hausdorff topological group with an atlas of open Euclidean charts in
+    dimension n is continuously isomorphic to a real-analytic Lie group in that same
+    dimension. The Lean proof treats an arbitrary universe, including disconnected
+    groups with no countability assumption. It combines no small subgroups, analytic
+    Lie group construction, invariance of dimension and automatic analyticity.
+  authors: ["Umberto Perna"]
+  responsible_maintainers: ["Umberto Perna"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.DG]
+  msc2020: ["22A05", "22E15"]
+
+sources:
+  - title: "Groups Without Small Subgroups"
+    authors: ["Andrew M. Gleason"]
+    id: "Annals of Mathematics 56 (1952), 193–212"
+    type: paper
+    relationship: formalizes
+    note: "Classical Lie group criterion. The formal proof combines several sources and uses the analytic NSS construction."
+    license: "unknown"
+  - title: "Small Subgroups of Finite-Dimensional Groups"
+    authors: ["Deane Montgomery","Leo Zippin"]
+    id: "Annals of Mathematics 56 (1952), 213–241"
+    type: paper
+    relationship: formalizes
+    note: "Classical locally Euclidean case of Hilbert’s fifth problem. The implementation uses a dyadic proof of no small subgroups."
+    license: "unknown"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/HilbertProblems/5.lean#L146-L149"
+    relationship: adapts
+    note: "The Formal Conjectures Authors — Hilbert’s fifth problem in Formal Conjectures. Reuses the theorem statement and the LieGroupPresentation definition. The source proof placeholder is excluded from Solution. Apache-2.0."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/e01ab1bb86fbe5a928d9b35e1cedb5ab4d4538b0/reductions/Hilbert5.hilbert_fifth_problem.R1.lean"
+    relationship: adapts
+    note: "tkaiman — Reduction to no small subgroups, the NSS criterion and automatic analyticity. Ported the reduction and replaced its reference to the conjecture declaration with an explicit quantified type. Apache-2.0."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/e01ab1bb86fbe5a928d9b35e1cedb5ab4d4538b0/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R2.lean"
+    relationship: adapts
+    note: "William7743 — Compact cyclic closure reduction. Supplies the compact subgroup lemmas and interfaces used by the NSS argument. Apache-2.0."
+  - id: "https://github.com/fufuminiuno-create/open-math-agents/blob/dbb9f2ca0f0c45933b0a0fbf51043c186a7c43e3/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R2.H3.lean#L1-L10299"
+    relationship: adapts
+    note: "fufuminiuno-create — No small subgroups via dyadic powers. Ports the development through manifold_nss. This uses the author’s connected abelian work and UPerna’s prime-order development. See SOURCES.md for inherited sources. Apache-2.0 with MIT material."
+  - id: "https://github.com/UPerna/hilbert-smith-lean/blob/20a5027133b20dcbd0d92cad88e9f66cbe99bb1e/HSBridge/AnalyticNSS.lean"
+    relationship: adapts
+    note: "Umberto Perna — Analytic NSS bridge. Integrates the NSS to analytic presentation argument derived from BAIPIAOKER and A. Dabrowski. Adds a separate comparison with the input chart dimension. Apache-2.0."
+  - id: "https://github.com/BAIPIAOKER/open-math-agents/blob/2c556f2e7969ceb3fae0396a6d1845de59d93aa2/proofs/Hilbert5.hilbert_smith_conjecture.variants.riemannian.R1.H3.lean"
+    relationship: adapts
+    note: "BAIPIAOKER — Analytic NSS proof for the Riemannian Hilbert–Smith reduction. Selected analytic NSS proof via the AnalyticNSS bridge. Apache-2.0."
+  - id: "https://github.com/adbrw/HS_proof/tree/b75523f0036bc857f31620ee18af970151036311/HSFormal"
+    relationship: adapts
+    note: "A. Dabrowski — Gleason–Yamabe material and the port of the cubical fixed-point argument. The GY material enters through the credited adaptation chain. The Brouwer files retain harfe’s copyright and MIT conditions. Apache-2.0 with MIT material."
+  - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/0684d5803ab318f7c02b0878928bc0cd0d655d9d"
+    relationship: adapts
+    note: "harfe — Brouwer fixed-point theorem. Uses adaptations in both the dyadic argument and the dimension comparison. Notices are retained. MIT."
+  - id: "https://github.com/Xmask19/mathlib4/blob/230d75acb32d80e7d7c4f4cd028b139f3dc28be7/Mathlib/AlgebraicTopology/InvarianceOfDomain.lean"
+    relationship: adapts
+    note: "Kai Lam — Invariance of domain. Uses the completed domain argument from PR #36770, following Tao, to rule out dimension drop. Apache-2.0."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/e01ab1bb86fbe5a928d9b35e1cedb5ab4d4538b0/proofs/Hilbert5.hilbert_fifth_problem.R1.H3.lean"
+    relationship: adapts
+    note: "yhay81 — Cartan’s automatic analyticity theorem. Ports the continuous homomorphism result and its application to conjugation. Apache-2.0."
+  - id: "https://github.com/UPerna/open-math-agents/blob/86dc02fa1be541c72c85c69e97b776b4344297d9/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R2.H1.lean#L15-L4901"
+    relationship: adapts
+    note: "Umberto Perna's prime-order proof, as adapted by fufuminiuno-create in the dyadic NSS development."
+  - id: "https://github.com/longvvy/open-math-agents/blob/f316b84d8c946a0846577ff96030be7c7b6e4792/proofs/Hilbert5.hilbert_smith_conjecture.R1.H2.lean"
+    relationship: adapts
+    note: "longvvy's local Newman theorem supplies the local obstruction to small finite group actions, via the prime-order proof."
+  - id: "https://github.com/fufuminiuno-create/open-math-agents/blob/33cc0bc4df95ee2379dca1f7a5570bfe3e412161/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R2.H2.lean#L10707-L11739"
+    relationship: adapts
+    note: "fufuminiuno-create's connected compact abelian argument supplies trapping and the cube argument through the dyadic development."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/884ac09521907d6a1639291234f969d334f81f3b/proofs/mo-382825.lean#L56-L115"
+    relationship: adapts
+    note: "siddsg7 and the Pontryagin contributors supplied the evaluation homomorphism reused in the duality argument."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/8f1027bc76ee322e0c19a796bed26942371f18dc/proofs/Hilbert5.hilbert_fifth_problem.R1.H2.R1.H3.lean#L4-L3215"
+    relationship: adapts
+    note: "wispiANt and harfe supplied the fixed-point and dimension arguments adapted through the dyadic development. The MIT notice is retained."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/36612476a6679d669904fb2329dc5b6388edacbb/proofs/mo-327142.lean#L3112-L3446"
+    relationship: adapts
+    note: "StanislavHronek94's OMAIDom stable-zero argument enters through the dyadic proof."
+
+status:
+  scope: >-
+    The complete locally Euclidean topological group statement, with the dimension
+    fixed by the input charts, including n = 0. No result on general manifold actions
+    or on the Hilbert–Smith conjecture is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI-assisted proof integration, Lean port, dependency checks, comparison and
+        provenance review directed by Umberto Perna. Some earlier sessions lack
+        complete model records. See SOURCES.md for upstream declarations.
+      prompting_notes: "Preserve the exact statement, universe quantification and original chart dimension."
+    - method: agent
+      models: ["Gemini 4 Neon", "gpt-6.2-sol", "gpt-6.3-astra", "unknown"]
+      framework: "Upstream Antigravity, Codex and Teo contributions"
+      tool_setup: "Model disclosures from the cited source pull requests. Some contributions have no recorded model."
+  spend_usd: "not tracked"
+  notes: >-
+    Existing formalizations supply major proof components. The project author directed
+    assembly and verification. No independent human review of the complete port is claimed.
+
+fidelity:
+  divergences: >-
+    No intended change to the Formal Conjectures statement or presentation structure.
+    This integration uses several formal proofs of parts of the classical result.
+    Priority has not been assessed. Novelty of the formalization is unknown.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Automated statement and source comparison. No external review or registry endorsement is claimed."
+alignment:
+  namespace: "Hilbert5"
+  statements:
+    - source: "FormalConjectures/HilbertProblems/5.lean, hilbert_fifth_problem"
+      lean: "Hilbert5.hilbert_fifth_problem"
+      module: "Solution"
+      status: "adapted"
+      note: "The statement is also given independently in Challenge with explicit group and dimension binders."
+acknowledgements: "See SOURCES.md and NOTICE for the original contributors and their terms."
